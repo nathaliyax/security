@@ -3,13 +3,10 @@ package com.example.security.controller;
 import com.example.security.DTO.UsuarioRequestDTO;
 import com.example.security.service.UsuarioService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping
 public class UsuarioController {
 
 
@@ -19,7 +16,12 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    @PostMapping
+    @GetMapping("/admin")
+    public String admin() {
+        return "Acesso ADMIN";
+    }
+
+    @PostMapping("/users")
     public ResponseEntity criarUsuario(@RequestBody UsuarioRequestDTO dto){
         return ResponseEntity.ok(usuarioService.criarUsuario(dto));
     }
